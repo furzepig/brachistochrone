@@ -1,7 +1,7 @@
 import os
 import sys
 import datetime
-
+import re
 
 os.system('git pull origin master')
 title = sys.argv[1]
@@ -13,7 +13,8 @@ author = sys.argv[2]
 imagename = title.lower()
 if len(title.split()) > 1:
   imagename = "".join(item[0].lower() for item in title.split())
-filetitle=title.lower().replace(" ","_")
+filetitleUS=title.lower().replace(" ","_")
+filetitle=re.sub('[^A-Za-z0-9_]+', '', filetitleUS)
 filename=datetime.datetime.today().strftime('%Y-%m-%d')+"-"+filetitle+".md"
 file = open(sHome+"/brachistochrone/_posts/books/" + sYear + "/" + filename,"w+") 
 file.write("---\n") 
